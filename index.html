@@ -57,6 +57,13 @@ input,textarea,select{font:inherit;color:inherit}
 .marca b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;letter-spacing:.06em}
 .marca span{font-size:10px;letter-spacing:.32em;color:var(--ouro);text-transform:uppercase}
 .topo .acoes{display:flex;gap:10px;align-items:center}
+
+/* ---------- Carrinho flutuante ---------- */
+.carrinho-flutuante{position:fixed;top:calc(12px + env(safe-area-inset-top));right:max(16px, calc(50vw - 240px + 16px));z-index:35;display:flex;align-items:center;gap:9px;padding:10px 16px 10px 13px;border-radius:99px;background:var(--creme);color:#FBF7EF;box-shadow:0 14px 34px rgba(40,25,10,.28);opacity:0;pointer-events:none;transform:translateY(-10px);transition:opacity .22s ease, transform .22s ease}
+.carrinho-flutuante.ativo{opacity:1;pointer-events:auto;transform:none}
+.carrinho-flutuante svg{width:19px;height:19px;flex:none}
+.carrinho-flutuante .n{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--ouro);color:#241E18;font-size:11px;font-weight:700;display:grid;place-items:center}
+.carrinho-flutuante .total{font-size:12.5px;font-weight:600;color:#E8C77A;white-space:nowrap}
 .botao-icone{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--superficie);border:1px solid var(--linha);position:relative;transition:transform var(--rapido)}
 .botao-icone:active{transform:scale(.94)}
 .badge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--ouro);color:#14100C;font-size:11px;font-weight:700;display:grid;place-items:center}
@@ -513,6 +520,13 @@ input,textarea,select{font:inherit;color:inherit}
     </div>
   </header>
 
+  <!-- Carrinho flutuante: segue o cliente enquanto faz scroll -->
+  <button class="carrinho-flutuante" id="carrinhoFlutuante" onclick="renderCarrinho();abrirFolha('folhaCarrinho')" aria-label="Abrir carrinho">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 10.8a1.6 1.6 0 0 0 1.6 1.2h7.8a1.6 1.6 0 0 0 1.6-1.2L20 8H6"/></svg>
+    <span class="n" id="badgeFlutuante">0</span>
+    <span class="total" id="totalFlutuante">0 Kz</span>
+  </button>
+
   <!-- ===================== ECRÃ MENU ===================== -->
   <main class="ecra ativo" id="ecraMenu">
     <section class="hero">
@@ -948,6 +962,9 @@ function atualizarBadge(){
   const n = carrinho.reduce((s,i) => s + i.qtd, 0);
   const b = $('badgeCarrinho'); b.textContent = n; b.hidden = n === 0;
   b.classList.remove('pulso'); void b.offsetWidth; b.classList.add('pulso');
+  const bf = $('badgeFlutuante'), tf = $('totalFlutuante');
+  if (bf) bf.textContent = n;
+  if (tf) tf.textContent = kz(Math.max(0, subtotal() - desconto()));
 }
 function renderCarrinho(){
   if (!carrinho.length){
@@ -2466,6 +2483,7 @@ function mudarEcra(id){
   if (id === 'ecraClube') renderClube();
   if (id === 'ecraAdmin') { renderAdmin(); if (window.SYNC && SYNC.ligado()) SYNC.carregarAtividade(); }
   renderNav();
+  posicionarCarrinhoFlutuante();
 }
 function abrirFolha(id){ $('veu').classList.add('ativo'); $(id).classList.add('ativa'); document.body.style.overflow = 'hidden'; setTimeout(() => { const f = $(id).querySelector('.fechar'); if (f) f.focus(); }, 80); }
 function fecharTudo(){
@@ -2598,7 +2616,15 @@ if (conviteUrl && !sessao){
   el.addEventListener('click', sair);
   setTimeout(sair, 1700);
 })();
-renderCategorias(); renderMenu(); atualizarBadge(); estadoLoja(); renderNav();
+/* Carrinho flutuante: aparece quando o topo sai do ecrã */
+function posicionarCarrinhoFlutuante(){
+  const el = $('carrinhoFlutuante');
+  if (!el) return;
+  el.classList.toggle('ativo', window.scrollY > 90 && !sessao);
+}
+window.addEventListener('scroll', posicionarCarrinhoFlutuante, { passive: true });
+
+renderCategorias(); renderMenu(); atualizarBadge(); estadoLoja(); renderNav(); posicionarCarrinhoFlutuante();
 setInterval(estadoLoja, 60000);
 /* Ao atualizar a página, volta ao ecrã onde o utilizador estava. */
 try {
