@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#14100C"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#D4A63F" stroke-width="9" stroke-dasharray="22 16" stroke-linecap="round"/>
+  <path d="M217 238v-24a39 39 0 0 1 78 0v24" fill="none" stroke="#D4A63F" stroke-width="13" stroke-linecap="round"/>
+  <path d="M194 238h124l11 122H183z" fill="#E8C77A"/>
+  <text x="256" y="318" font-family="Georgia, serif" font-size="56" font-weight="600" fill="#14100C" text-anchor="middle">CA</text>
+</svg>

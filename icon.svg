@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="120" fill="#14100C"/>
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#D4A63F" stroke-width="10" stroke-dasharray="24 18" stroke-linecap="round"/>
+  <path d="M205 220v-30a51 51 0 0 1 102 0v30" fill="none" stroke="#D4A63F" stroke-width="16" stroke-linecap="round"/>
+  <path d="M176 220h160l14 156H162z" fill="#E8C77A"/>
+  <path d="M196 276h120" stroke="#14100C" stroke-width="14" stroke-linecap="round" opacity=".3"/>
+  <text x="256" y="318" font-family="Georgia, serif" font-size="72" font-weight="600" fill="#14100C" text-anchor="middle">CA</text>
+</svg>

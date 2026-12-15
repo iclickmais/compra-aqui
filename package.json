@@ -1,0 +1,23 @@
+{
+  "name": "compra-aqui",
+  "private": true,
+  "description": "COMPRA AQUI · loja online, encomendas e painel para vendas de roupas, cosméticos, perfumes e acessórios",
+  "scripts": {
+    "dev": "node servidor-local.js",
+    "test": "node --test --test-force-exit tests/",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {
+    "@vercel/blob": "latest",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.8.0",
+    "unpdf": "^3.1.0",
+    "web-push": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}
